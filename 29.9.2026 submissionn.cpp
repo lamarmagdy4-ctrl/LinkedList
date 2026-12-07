@@ -1,102 +1,104 @@
-// question 1
-
 #include <iostream>
+#include <cassert>
 using namespace std;
 
 class Node {
 public:
     int data;
     Node* next;
-    Node(int value); {
-        data = value
+
+    Node(int value) {
+        data = value;
         next = nullptr;
-    }    
+    }
 };
 
 class LinkedList {
 public:
     Node* head;
-    LinkedList();
+
+    LinkedList() {
         head = nullptr;
     }
-    ~LinkedList() { // deallocate all nodes
-        Node* current = head;
-        while (current != nullptr) {
-            Node* temp = current;
-            current = current->next;
-            delete temp 
+
+    ~LinkedList() {
+        while (head != nullptr) {
+            Node* temp = head;
+            head = head->next;
+            delete temp;
         }
-    }   
+    }
 
-    void insertAtHead(int value); {
+    void insertAtHead(int value) {
         Node* newNode = new Node(value);
-
-        newNode->next head;
+        newNode->next = head;
         head = newNode;
     }
 
-    void insertAtTail(int value); {
+    void insertAtTail(int value) {
         Node* newNode = new Node(value);
 
-        if(head == nullptr) {
+        if (head == nullptr) {
             head = newNode;
             return;
         }
 
         Node* current = head;
-        while(current->next != nullptr) {
+
+        while (current->next != nullptr) {
             current = current->next;
         }
 
         current->next = newNode;
     }
 
-    bool deleteValue(int value); {// return false if not found
-        if(head == nullptr) {
+    bool deleteValue(int value) {
+        if (head == nullptr) {
             return false;
         }
 
-        if (head->data == valye) {
+        if (head->data == value) {
             Node* temp = head;
             head = head->next;
             delete temp;
             return true;
         }
-    }
 
-        Node* current = head; {
+        Node* current = head;
 
-        while(current->next != nullptr) {
+        while (current->next != nullptr) {
             if (current->next->data == value) {
-                Node* temp= current->next;
-                current->next = current->next->next;
+                Node* temp = current->next;
+                current->next = temp->next;
                 delete temp;
                 return true;
             }
 
-            current = current-> current->next;
-        }
-    }
-
-    bool search(int value); { // return true if found
-        Node* current = head;
-
-        while (current != nullptr) {
-            if (current != nullptr) {
-                return true;
-            }
             current = current->next;
         }
 
         return false;
     }
-    
-    
-    int length(); {
+
+    bool search(int value) {
+        Node* current = head;
+
+        while (current != nullptr) {
+            if (current->data == value) {
+                return true;
+            }
+
+            current = current->next;
+        }
+
+        return false;
+    }
+
+    int length() {
         int count = 0;
         Node* current = head;
 
-        while(current != nullptr) {
+        while (current != nullptr) {
             count++;
             current = current->next;
         }
@@ -104,30 +106,81 @@ public:
         return count;
     }
 
-    void reverse(); {
+    void reverse() {
         Node* previous = nullptr;
         Node* current = head;
         Node* next = nullptr;
-    
+
         while (current != nullptr) {
-            next = current-> = previous;
+            next = current->next;
             current->next = previous;
             previous = current;
             current = next;
         }
 
-        head = previous; 
-
+        head = previous;
     }
 
-    void print(); {
+    void print() {
         Node* current = head;
 
         while (current != nullptr) {
-            cout << current->data<< " -> ";
-            current = current-> next;
+            cout << current->data << " -> ";
+            current = current->next;
         }
 
         cout << "null" << endl;
-    }    
-);
+    }
+};
+
+int main() {
+    LinkedList L;
+
+    // TC1: insertAtHead (builds list in reverse order)
+    L.insertAtHead(30);
+    L.insertAtHead(20);
+    L.insertAtHead(10);
+    cout << "TC1: "; L.print();
+
+    // TC2: insertAtTail
+    L.insertAtTail(40);
+    L.insertAtTail(50);
+    cout << "TC2: "; L.print();
+
+    // TC3: length
+    cout << "TC3: length = " << L.length() << endl;
+
+    // TC4: search
+    cout << "TC4: search(30)=" << L.search(30)
+         << " search(99)=" << L.search(99) << endl;
+
+    // TC5: delete head
+    L.deleteValue(10);
+    cout << "TC5: "; L.print();
+
+    // TC6: delete tail
+    L.deleteValue(50);
+    cout << "TC6: "; L.print();
+
+    // TC7: delete middle
+    L.deleteValue(30);
+    cout << "TC7: "; L.print();
+
+    // TC8: delete non-existent
+    bool r = L.deleteValue(99);
+    cout << "TC8: deleteValue(99)=" << r << endl;
+
+    // TC9: reverse
+    LinkedList L2;
+    L2.insertAtTail(1); L2.insertAtTail(2); L2.insertAtTail(3);
+    L2.reverse();
+    cout << "TC9: "; L2.print();
+
+    // TC10: empty list edge cases
+    LinkedList L3;
+    cout << "TC10: length=" << L3.length()
+         << " search=" << L3.search(5)
+         << " delete=" << L3.deleteValue(5) << endl;
+
+    return 0;
+}
